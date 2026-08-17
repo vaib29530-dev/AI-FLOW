@@ -1,0 +1,30 @@
+name: Verify / Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - verify/build
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check repository
+        run: |
+          echo "AI-FLOW repository is working."
+          echo "Files in repository:"
+          ls -lah
+
+      - name: Check ZIP
+        run: |
+          if [ -f "ai-flow-v0.1.zip" ]; then
+            echo "ai-flow-v0.1.zip found successfully."
+          else
+            echo "ERROR: ai-flow-v0.1.zip not found."
+            exit 1
+          fi
