@@ -1,0 +1,9 @@
+[build]
+  # Unpack the shipped project zip, install and build from inside the unpacked folder.
+  command = "unzip ai-flow-v0.1.zip -d . && cd ai-flow && npm ci && npm run build"
+  # Publish path is relative to repo root after unzip
+  publish = "ai-flow/.next"
+
+# Use the official Netlify Next.js plugin so App Router server routes (app/api/*) are supported.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
